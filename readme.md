@@ -49,3 +49,13 @@ In 2406453461's Computer. Message received: UserCreatedEventMessage { user_id: "
 This demonstrates the event-driven flow: the publisher produces events to the broker, and the subscriber consumes them asynchronously.
 
 Console screenshot: [add screenshot here]
+
+---
+
+## Monitoring Chart Based on Publisher
+
+When you run the publisher several times while the RabbitMQ management UI is open, you can see spikes on the "Message rates" chart. Each time the publisher runs, it sends 5 messages, which causes a brief spike in the Publish rate on the chart. Once the subscriber processes the messages, the queue goes back to 0 and the spike drops down.
+
+The spike represents the burst of 5 messages being published at once. The RabbitMQ broker buffers these in the queue, and the subscriber drains the queue as it processes each one. This is a good visualization of how asynchronous event-driven systems handle bursts of messages gracefully without dropping them.
+
+RabbitMQ chart screenshot: [add screenshot here]
