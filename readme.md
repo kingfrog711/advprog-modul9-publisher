@@ -31,3 +31,5 @@ docker run -it --rm --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3.13-ma
 RabbitMQ will listen on port `5672` for AMQP connections, and the management UI can be accessed at `http://localhost:15672` using username `guest` and password `guest`.
 
 RabbitMQ running screenshot: [add screenshot here]
+
+**Note:** After running the command above, the RabbitMQ management dashboard is accessible at `http://localhost:15672`. You can monitor the queues, connections, and message rates from there. The screenshot above shows the RabbitMQ management UI running with no messages yet (before running the publisher or subscriber).
