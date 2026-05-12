@@ -1,0 +1,33 @@
+# Publisher
+
+## Reflection
+
+### a. How much data does the publisher send to the message broker in one run?
+
+In one run, the publisher sends **5 messages** (events) to the message broker. Each message is a `UserCreatedEventMessage` struct containing two fields: a `user_id` (string) and a `user_name` (string). The five messages have the following data:
+
+1. `{ user_id: "1", user_name: "2406453461-Amir" }`
+2. `{ user_id: "2", user_name: "2406453461-Budi" }`
+3. `{ user_id: "3", user_name: "2406453461-Cica" }`
+4. `{ user_id: "4", user_name: "2406453461-Dira" }`
+5. `{ user_id: "5", user_name: "2406453461-Emir" }`
+
+So the publisher sends 5 event messages to the `user_created` queue in a single run.
+
+### b. The URL `amqp://guest:guest@localhost:5672` is the same as in the subscriber — what does that mean?
+
+It means that both the publisher and the subscriber are connecting to the **same message broker** running on the same machine (localhost) on the same port (5672), using the same credentials. The publisher sends messages to the broker, and the subscriber listens and receives messages from the same broker. This is how they communicate indirectly — the publisher does not talk to the subscriber directly. Instead, the broker acts as a middleman, holding the messages in a queue until the subscriber picks them up. This is the core of event-driven architecture using a message broker.
+
+---
+
+## Running RabbitMQ as Message Broker
+
+To run RabbitMQ using Docker, use the following command:
+
+```
+docker run -it --rm --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3.13-management
+```
+
+RabbitMQ will listen on port `5672` for AMQP connections, and the management UI can be accessed at `http://localhost:15672` using username `guest` and password `guest`.
+
+RabbitMQ running screenshot: [add screenshot here]
