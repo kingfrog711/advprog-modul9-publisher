@@ -33,3 +33,19 @@ RabbitMQ will listen on port `5672` for AMQP connections, and the management UI 
 RabbitMQ running screenshot: [add screenshot here]
 
 **Note:** After running the command above, the RabbitMQ management dashboard is accessible at `http://localhost:15672`. You can monitor the queues, connections, and message rates from there. The screenshot above shows the RabbitMQ management UI running with no messages yet (before running the publisher or subscriber).
+
+---
+
+## Sending and Processing Event
+
+When the subscriber is running (`cargo run` in the subscriber directory) and we then run the publisher (`cargo run` in the publisher directory), the publisher sends 5 `UserCreatedEventMessage` events to the `user_created` queue on RabbitMQ. The subscriber, which is listening on that queue, immediately receives and processes each event, printing a message like:
+
+```
+In 2406453461's Computer. Message received: UserCreatedEventMessage { user_id: "1", user_name: "2406453461-Amir" }
+In 2406453461's Computer. Message received: UserCreatedEventMessage { user_id: "2", user_name: "2406453461-Budi" }
+...
+```
+
+This demonstrates the event-driven flow: the publisher produces events to the broker, and the subscriber consumes them asynchronously.
+
+Console screenshot: [add screenshot here]
