@@ -30,7 +30,9 @@ docker run -it --rm --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3.13-ma
 
 RabbitMQ will listen on port `5672` for AMQP connections, and the management UI can be accessed at `http://localhost:15672` using username `guest` and password `guest`.
 
-RabbitMQ running screenshot: [add screenshot here]
+RabbitMQ running screenshot:
+
+![RabbitMQ Running](screenshots/rabbitmq-running.png)
 
 **Note:** After running the command above, the RabbitMQ management dashboard is accessible at `http://localhost:15672`. You can monitor the queues, connections, and message rates from there. The screenshot above shows the RabbitMQ management UI running with no messages yet (before running the publisher or subscriber).
 
@@ -48,7 +50,9 @@ In 2406453461's Computer. Message received: UserCreatedEventMessage { user_id: "
 
 This demonstrates the event-driven flow: the publisher produces events to the broker, and the subscriber consumes them asynchronously.
 
-Console screenshot: [add screenshot here]
+Console screenshot:
+
+![Console Sending Event](screenshots/console-sending-event.png)
 
 ---
 
@@ -58,4 +62,6 @@ When you run the publisher several times while the RabbitMQ management UI is ope
 
 The spike represents the burst of 5 messages being published at once. The RabbitMQ broker buffers these in the queue, and the subscriber drains the queue as it processes each one. This is a good visualization of how asynchronous event-driven systems handle bursts of messages gracefully without dropping them.
 
-RabbitMQ chart screenshot: [add screenshot here]
+RabbitMQ chart screenshot:
+
+![Monitoring Chart](screenshots/monitoring-chart.png)
